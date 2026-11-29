@@ -48,9 +48,9 @@ dotnet run --project tests/PhenX.EntityFrameworkCore.BulkInsert.Benchmark -c Rel
 - Tests skipped automatically when Docker is unavailable or DB container can't start
 
 ## Multi-targeting
-All projects target `net8.0;net9.0;net10.0;net11.0`, except PostgreSql, Oracle and the benchmarks (`net8.0;net9.0;net10.0`). C# 12, nullable enabled, implicit usings.
+All projects target `net8.0;net9.0;net10.0;net11.0`, except Oracle and the benchmarks (`net8.0;net9.0;net10.0`), which skip `net11.0` until Oracle ships an EF Core 11 provider. C# 12, nullable enabled, implicit usings.
 Building requires the .NET 11 SDK, also when building a single older TFM with `--framework`.
-The PostgreSql and Oracle projects and the benchmarks skip `net11.0` until their dependencies support EF Core 11; build and test `net11.0` with `PhenX.EntityFrameworkCore.BulkInsert.Net11.slnf`.
+Build and test `net11.0` with `PhenX.EntityFrameworkCore.BulkInsert.Net11.slnf`.
 
 ## Code style
 - No comments inside method bodies describing investigation or reasoning. Comments should explain *what* code does or *why* a design decision was made, not document an ongoing investigation.

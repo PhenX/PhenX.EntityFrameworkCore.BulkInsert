@@ -31,7 +31,12 @@ This library depends on the official Entity Framework Core packages provided by 
 
 MySQL is a special case: the [Pomelo MySQL](https://github.com/PomeloFoundation/Pomelo.EntityFrameworkCore.MySql) package is widely preferred for its superior MySQL feature support. However, the package relies heavily on a single maintainer and does not yet support .NET 10. See the relevant [issue](https://github.com/PomeloFoundation/Pomelo.EntityFrameworkCore.MySql).
 
-A community fork is available at https://github.com/microting/Pomelo.EntityFrameworkCore.MySql that addresses this gap. **For .NET 10 only**, this library takes a dependency on that fork.
+A community fork is available at https://github.com/microting/Pomelo.EntityFrameworkCore.MySql that addresses this gap. **For .NET 10 and .NET 11**, this library takes a dependency on that fork.
+
+The Oracle package does not target .NET 11 yet, because Oracle has no stable EF Core 11 provider. It will be added once one is released.
+
+> [!WARNING]
+> On .NET 11, the Oracle package of this version cannot be used: the common package brings in EF Core 11, while the Oracle provider requires EF Core 10. NuGet restore gives warning NU1608 and the app may fail at runtime. On .NET 11, use version 0.5.0 or earlier of this library with Oracle until it supports EF Core 11.
 
 ## Installation
 
